@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta property="og:title" content="مستر كيان | MKMODS"/>
+    <meta property="og:description" content="حمل أحدث تطبيقات الأندرويد المهكرة مجاناً"/>
+    <meta property="og:type" content="website"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <title>مستر كيان | MKMODS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&#38;family=Poppins:wght@400;500;600;700;800&#38;display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <style>
+        :root{
+            --primary:#6C5CE7;
+            --primary-dark:#5A4BD1;
+            --bg:#f8fafc;
+            --surface:#ffffff;
+            --text:#1e293b;
+            --text2:#64748b;
+            --border:#e2e8f0;
+            --nav-bg:rgba(255,255,255,0.9);
+            --footer-bg:#1e293b;
+            --gradient:linear-gradient(135deg,#6C5CE7,#A855F7)
+        }
+        
+        body.dark-mode{
+            --bg:#1a1d28;
+            --surface:#222633;
+            --text:#e0e2e8;
+            --text2:#a8adba;
+            --border:#2d3140;
+            --nav-bg:rgba(26,29,40,0.95);
+            --footer-bg:#151821
+        }
+        
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{
+            font-family:'Cairo','Poppins',sans-serif;
+            background:var(--bg);
+            color:var(--text);
+            line-height:1.7;
+            overflow-x:hidden;
+            transition:background 0.4s,color 0.4s;
+            padding-bottom:100px
+        }
+        a{text-decoration:none;color:inherit;transition:0.3s}
+        img{max-width:100%;height:auto;display:block}
+
+        /* ===== سبينر يملأ الشاشة ===== */
+        .loader-overlay{
+            position:fixed;inset:0;
+            background:var(--bg);
+            z-index:99999;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            gap:5vh;
+            transition:opacity 0.8s ease,visibility 0.8s ease
+        }
+        .loader-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+        
+        .loader-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+        .loader-particle{
+            position:absolute;width:6px;height:6px;border-radius:50%;
+            background:var(--primary);animation:floatParticle linear infinite;opacity:0
+        }
+        .loader-particle:nth-child(1){left:10%;animation-duration:8s;animation-delay:0s;width:8px;height:8px}
+        .loader-particle:nth-child(2){left:25%;animation-duration:12s;animation-delay:1s;width:4px;height:4px}
+        .loader-particle:nth-child(3){left:40%;animation-duration:10s;animation-delay:2s;width:6px;height:6px}
+        .loader-particle:nth-child(4){left:55%;animation-duration:14s;animation-delay:0.5s;width:5px;height:5px}
+        .loader-particle:nth-child(5){left:70%;animation-duration:9s;animation-delay:1.5s;width:7px;height:7px}
+        .loader-particle:nth-child(6){left:85%;animation-duration:11s;animation-delay:3s;width:3px;height:3px}
+        .loader-particle:nth-child(7){left:15%;animation-duration:13s;animation-delay:2.5s;width:5px;height:5px}
+        .loader-particle:nth-child(8){left:50%;animation-duration:7s;animation-delay:1.8s;width:4px;height:4px}
+        .loader-particle:nth-child(9){left:75%;animation-duration:15s;animation-delay:0.8s;width:6px;height:6px}
+        .loader-particle:nth-child(10){left:92%;animation-duration:10s;animation-delay:3.2s;width:5px;height:5px}
+        
+        @keyframes floatParticle{
+            0%{transform:translateY(110vh) scale(0);opacity:0}
+            10%{opacity:1}
+            50%{opacity:0.6}
+            90%{opacity:1}
+            100%{transform:translateY(-10vh) scale(1);opacity:0}
+        }
+        
+        .loader-ring{
+            position:relative;
+            width:clamp(120px,25vw,200px);
+            height:clamp(120px,25vw,200px);
+            display:flex;align-items:center;justify-content:center
+        }
+        .loader-ring::before{
+            content:'';position:absolute;inset:-6px;border-radius:50%;
+            background:conic-gradient(from 0deg,transparent 0%,transparent 35%,var(--primary) 45%,#A855F7 55%,transparent 65%,transparent 100%);
+            animation:rotateRing 2s linear infinite;filter:blur(3px)
+        }
+        .loader-ring::after{
+            content:'';position:absolute;inset:-14px;border-radius:50%;
+            background:conic-gradient(from 180deg,transparent 0%,transparent 35%,#A855F7 45%,var(--primary) 55%,transparent 65%,transparent 100%);
+            animation:rotateRing 2.8s linear infinite reverse;filter:blur(4px);opacity:0.8
+        }
+        .loader-ring-outer{
+            position:absolute;inset:-22px;border-radius:50%;
+            background:conic-gradient(from 90deg,transparent 0%,transparent 45%,rgba(108,92,231,0.3) 50%,rgba(168,85,247,0.3) 55%,transparent 60%,transparent 100%);
+            animation:rotateRing 3.5s linear infinite;filter:blur(6px);pointer-events:none
+        }
+        @keyframes rotateRing{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        
+        .loader-circle-bg{
+            position:absolute;
+            width:clamp(100px,20vw,170px);
+            height:clamp(100px,20vw,170px);
+            border-radius:50%;background:var(--surface);
+            box-shadow:0 0 60px rgba(108,92,231,0.4),0 0 120px rgba(108,92,231,0.2),0 0 200px rgba(168,85,247,0.15),inset 0 0 30px rgba(108,92,231,0.08);
+            z-index:1;animation:pulseBg 2.5s ease-in-out infinite
+        }
+        @keyframes pulseBg{
+            0%,100%{box-shadow:0 0 60px rgba(108,92,231,0.4),0 0 120px rgba(108,92,231,0.2),0 0 200px rgba(168,85,247,0.15)}
+            50%{box-shadow:0 0 90px rgba(108,92,231,0.7),0 0 180px rgba(108,92,231,0.4),0 0 280px rgba(168,85,247,0.3)}
+        }
+        
+        .loader-logo{
+            width:clamp(70px,15vw,120px);
+            height:clamp(70px,15vw,120px);
+            border-radius:50%;object-fit:cover;z-index:2;
+            animation:logoPulse 2s ease-in-out infinite,logoFloat 3.5s ease-in-out infinite;
+            filter:drop-shadow(0 0 25px rgba(108,92,231,0.6))
+        }
+        @keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+        @keyframes logoFloat{0%,100%{transform:translateY(0)}30%{transform:translateY(-12px)}70%{transform:translateY(6px)}}
+        
+        .loader-text{
+            font-size:clamp(18px,4vw,28px);font-weight:900;color:var(--text);
+            letter-spacing:3px;animation:textGlow 2s ease-in-out infinite;text-align:center
+        }
+        @keyframes textGlow{0%,100%{opacity:0.5;letter-spacing:3px}50%{opacity:1;letter-spacing:6px}}
+        
+        .loader-dots{display:flex;gap:10px;margin-top:-3vh}
+        .loader-dots span{
+            width:clamp(6px,1.5vw,12px);height:clamp(6px,1.5vw,12px);
+            border-radius:50%;background:var(--gradient);
+            animation:dotBounce 1.5s ease-in-out infinite;
+            box-shadow:0 0 15px rgba(108,92,231,0.5)
+        }
+        .loader-dots span:nth-child(2){animation-delay:0.25s}
+        .loader-dots span:nth-child(3){animation-delay:0.5s}
+        @keyframes dotBounce{0%,80%,100%{transform:scale(0.3);opacity:0.3}50%{transform:scale(1.2);opacity:1}}
+
+        /* ===== شريط التنقل ===== */
+        .navbar{
+            position:fixed;top:0;left:0;right:0;z-index:1000;
+            background:var(--nav-bg);backdrop-filter:blur(20px);
+            -webkit-backdrop-filter:blur(20px);
+            border-bottom:1px solid var(--border);padding:12px 0
+        }
+        .nav-inner{max-width:1300px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+        .logo-link{display:flex;align-items:center;gap:12px;cursor:default;pointer-events:none;user-select:none}
+        .logo-link img{height:45px;border-radius:12px}
+        .logo-text{font-size:22px;font-weight:900;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .nav-actions{display:flex;align-items:center;gap:12px}
+        .social-btn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;transition:0.3s}
+        .social-btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+        .social-btn.whatsapp{background:#25D366}
+        .social-btn.telegram{background:#0088cc}
+        .theme-btn{width:42px;height:42px;border-radius:50%;border:2px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:0.3s}
+        .theme-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+        /* ===== شريط الأخبار ===== */
+        .ticker-wrap{position:fixed;top:69px;left:0;right:0;z-index:999;background:var(--gradient);color:#fff;height:40px;display:flex;align-items:center;overflow:hidden}
+        .ticker-label{background:rgba(0,0,0,0.25);padding:0 20px;height:100%;display:flex;align-items:center;font-weight:700;font-size:14px;white-space:nowrap;gap:8px;z-index:2}
+        .ticker-label i{color:#FFD700}
+        .ticker-content{flex:1;overflow:hidden}
+        .ticker-track{display:flex;animation:ticker 30s linear infinite;white-space:nowrap}
+        .ticker-track:hover{animation-play-state:paused}
+        @keyframes ticker{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+        .ticker-item{padding:0 30px;font-size:14px;display:flex;align-items:center;gap:8px}
+        .ticker-item i{color:#FFD700}
+
+        /* ===== المحتوى الرئيسي ===== */
+        .main-content{max-width:1300px;margin:150px auto 50px;padding:0 20px}
+        .section-heading{text-align:center;margin-bottom:40px}
+        .section-heading h1{font-size:32px;font-weight:900;display:inline-block;padding-bottom:15px;position:relative;color:var(--text)}
+        .section-heading h1:after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:80px;height:5px;background:var(--gradient);border-radius:5px}
+
+        /* ===== شبكة المقالات ===== */
+        .posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+        .post-card{background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.05);border:1px solid var(--border);transition:0.4s;animation:fadeInUp 0.6s ease both;display:flex;flex-direction:column}
+        .post-card:nth-child(1){animation-delay:0.1s}
+        .post-card:nth-child(2){animation-delay:0.2s}
+        .post-card:nth-child(3){animation-delay:0.3s}
+        .post-card:nth-child(4){animation-delay:0.4s}
+        .post-card:nth-child(5){animation-delay:0.5s}
+        .post-card:nth-child(6){animation-delay:0.6s}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+        .post-card:hover{transform:translateY(-10px);box-shadow:0 20px 50px rgba(0,0,0,0.1);border-color:var(--primary)}
+        .post-thumb{position:relative;width:100%;height:220px;overflow:hidden;background:linear-gradient(135deg,#FF6B6B,#FF8E53)}
+        .post-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s}
+        .post-card:hover .post-thumb img{transform:scale(1.1)}
+        .post-badge{position:absolute;top:15px;right:15px;background:var(--primary);color:#fff;padding:6px 16px;border-radius:25px;font-size:12px;font-weight:700;z-index:2;box-shadow:0 4px 15px rgba(0,0,0,0.2)}
+        .post-badge.new{background:linear-gradient(135deg,#FF6B6B,#FF8E53)}
+        .post-body{padding:20px;flex:1;display:flex;flex-direction:column}
+        .post-title{font-size:19px;font-weight:800;margin-bottom:10px;line-height:1.5;color:var(--text)}
+        .post-title a:hover{color:var(--primary)}
+        .post-excerpt{color:var(--text2);font-size:14px;line-height:1.7;margin-bottom:18px;flex:1}
+        .post-meta{display:flex;justify-content:space-between;padding-top:15px;border-top:1px solid var(--border);font-size:12px;color:var(--text2)}
+        .post-meta i{margin-left:5px}
+        .download-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gradient);color:#fff;padding:12px 20px;border-radius:30px;font-weight:700;font-size:14px;margin-top:15px;transition:0.3s}
+        .download-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(108,92,231,0.4)}
+
+        /* ===== زر الصعود لأعلى ===== */
+        .scroll-top{position:fixed;bottom:100px;left:30px;width:55px;height:55px;background:var(--gradient);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:22px;z-index:998;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(108,92,231,0.5);opacity:0;visibility:hidden;transform:translateY(20px);transition:0.3s}
+        .scroll-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+        .scroll-top:hover{transform:translateY(-5px)}
+
+        /* ===== شريط الحقوق ===== */
+        .floating-copyright{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--footer-bg);color:#fff;padding:14px 28px;border-radius:50px;z-index:997;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;white-space:nowrap;box-shadow:0 15px 40px rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.1)}
+        .floating-copyright a{color:#fff;display:flex;align-items:center;gap:8px}
+        .floating-copyright a:hover{color:#0088cc}
+        .floating-copyright .fa-telegram-plane{color:#0088cc;font-size:20px;transition:0.3s}
+        .floating-copyright a:hover .fa-telegram-plane{transform:scale(1.2)}
+        .floating-copyright .heart{color:#ff4757;animation:heartbeat 1.5s infinite;font-size:18px}
+        @keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+
+        /* ===== تنسيق الجوال ===== */
+        @media(max-width:1024px){.posts-grid{grid-template-columns:repeat(2,1fr)}.logo-text{font-size:20px}}
+        @media(max-width:768px){
+            .posts-grid{grid-template-columns:1fr}
+            .main-content{margin-top:130px;padding:0 15px}
+            .nav-inner{padding:0 15px}
+            .logo-link img{height:36px}.logo-text{font-size:17px}
+            .social-btn{width:36px;height:36px;font-size:15px}
+            .theme-btn{width:36px;height:36px;font-size:16px}
+            .ticker-wrap{top:58px;height:36px}
+            .ticker-label{font-size:12px;padding:0 12px}
+            .ticker-item{font-size:12px;padding:0 18px}
+            .post-title{font-size:18px}
+            .section-heading h1{font-size:26px}
+            .floating-copyright{font-size:12px;padding:10px 20px;bottom:20px}
+            .scroll-top{bottom:85px;left:20px;width:48px;height:48px;font-size:18px}
+        }
+        @media(max-width:480px){
+            .social-btn{width:32px;height:32px;font-size:13px}
+            .theme-btn{width:32px;height:32px;font-size:14px}
+            .logo-link img{height:32px}.logo-text{font-size:15px}
+            .post-thumb{height:200px}.post-title{font-size:16px}
+            .download-btn{font-size:13px;padding:10px 18px}
+            .floating-copyright{font-size:11px;padding:8px 16px}
+        }
+
+        /* ===== إخفاء شريط التمرير ===== */
+        html,body{overflow:auto;scrollbar-width:none;-ms-overflow-style:none}
+        html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+
+        /* ===== التوست ===== */
+        .toast-container{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);z-index:99999;pointer-events:none;transition:transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275)}
+        .toast-container.show{transform:translate(-50%,-50%) scale(1)}
+        .toast-container.hide{transform:translate(-50%,-50%) scale(0)}
+        .toast-box{background:rgba(26,29,40,0.97);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:2px solid rgba(108,92,231,0.5);border-radius:20px;padding:25px 30px;text-align:center;box-shadow:0 25px 80px rgba(0,0,0,0.6),0 0 60px rgba(108,92,231,0.2),inset 0 1px 0 rgba(255,255,255,0.05);max-width:90vw}
+        .toast-icon{font-size:55px;margin-bottom:15px;animation:toastIconBounce 0.6s ease}
+        @keyframes toastIconBounce{0%{transform:scale(0) rotate(-180deg);opacity:0}60%{transform:scale(1.2) rotate(10deg)}100%{transform:scale(1) rotate(0deg);opacity:1}}
+        .toast-title{font-size:20px;font-weight:900;color:#fff;margin-bottom:8px;letter-spacing:1px}
+        .toast-message{font-size:14px;color:#a8adba;line-height:1.6;margin-bottom:5px}
+        .toast-divider{width:50px;height:3px;background:linear-gradient(90deg,transparent,#6C5CE7,transparent);margin:12px auto;border-radius:3px}
+        .toast-hint{font-size:12px;color:#64748b;font-style:italic}
+        .toast-progress{width:100%;height:3px;background:rgba(255,255,255,0.1);border-radius:3px;margin-top:15px;overflow:hidden}
+        .toast-progress-bar{height:100%;background:linear-gradient(135deg,#6C5CE7,#A855F7);border-radius:3px;animation:progressShrink 2.5s linear forwards}
+        @keyframes progressShrink{from{width:100%}to{width:0%}}
+        @media(max-width:768px){.toast-box{padding:20px 22px}.toast-icon{font-size:45px}.toast-title{font-size:18px}.toast-message{font-size:13px}.toast-hint{font-size:11px}}
+        @media(max-width:480px){.toast-box{padding:18px 18px;border-radius:16px}.toast-icon{font-size:38px;margin-bottom:10px}.toast-title{font-size:16px}.toast-message{font-size:12px}.toast-divider{margin:8px auto}.toast-progress{margin-top:10px}}
+    </style>
+</head>
+<body class="dark-mode">
+
+    <!-- ===== سبينر يملأ الشاشة ===== -->
+    <div class="loader-overlay" id="loader">
+        <div class="loader-particles">
+            <div class="loader-particle"></div><div class="loader-particle"></div><div class="loader-particle"></div><div class="loader-particle"></div><div class="loader-particle"></div><div class="loader-particle"></div><div class="loader-particle"></div><div class="loader-particle"></div><div class="loader-particle"></div><div class="loader-particle"></div>
+        </div>
+        <div class="loader-ring">
+            <div class="loader-ring-outer"></div>
+            <div class="loader-circle-bg"></div>
+            <img src="https://a.top4top.io/p_3817omqxk0.png" alt="مستر كيان" class="loader-logo"/>
+        </div>
+        <div class="loader-text">احمد حامد</div>
+        <div class="loader-dots"><span></span><span></span><span></span></div>
+    </div>
+
+    <!-- ===== شريط التنقل ===== -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <div class="logo-link"><img src="https://a.top4top.io/p_3817omqxk0.png" alt="مستر كيان"/><span class="logo-text">احمد حامد</span></div>
+            <div class="nav-actions">
+                <a href="https://wa.me/201096378895" class="social-btn whatsapp" target="_blank" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://t.me/mr_kiyan" class="social-btn telegram" target="_blank" title="تليجرام"><i class="fab fa-telegram-plane"></i></a>
+                <button class="theme-btn" id="themeToggle" title="تغيير المظهر"><i class="fas fa-sun" id="themeIcon"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== شريط الأخبار ===== -->
+    <div class="ticker-wrap">
+        <div class="ticker-label"><i class="fas fa-bolt"></i> آخر الأخبار</div>
+        <div class="ticker-content">
+            <div class="ticker-track">
+                <span class="ticker-item"><i class="fas fa-check-circle"></i> تم تحديث جميع روابط التحميل</span>
+                <span class="ticker-item"><i class="fas fa-check-circle"></i> تم إضافة تطبيقات جديدة</span>
+                <span class="ticker-item"><i class="fas fa-check-circle"></i> جميع الروابط شغالة 100%</span>
+                <span class="ticker-item"><i class="fas fa-check-circle"></i> تم تحديث جميع روابط التحميل</span>
+                <span class="ticker-item"><i class="fas fa-check-circle"></i> تم إضافة تطبيقات جديدة</span>
+                <span class="ticker-item"><i class="fas fa-check-circle"></i> جميع الروابط شغالة 100%</span>
+                <span class="ticker-item"><i class="fas fa-check-circle"></i> تم تحديث جميع روابط التحميل</span>
+                <span class="ticker-item"><i class="fas fa-check-circle"></i> تم إضافة تطبيقات جديدة</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== المحتوى الرئيسي ===== -->
+    <main class="main-content">
+        <div class="section-heading"><h1>📱 لتحميل المزيد انضم لقناة تليجرام</h1></div>
+        <div class="posts-grid">
+            
+            <!-- ===== المقال 1 ===== -->
+            <article class="post-card">
+                <div class="post-thumb"><img src="https://a.top4top.io/p_3817omqxk0.png" alt="تطبيق"/><span class="post-badge new">جديد 🆕</span></div>
+                <div class="post-body">
+                    <h2 class="post-title"><a href="#">تحميل تطبيق 1</a></h2>
+                    <p class="post-excerpt">اكتب وصف التطبيق هنا</p>
+                    <div class="post-meta"><span><i class="far fa-calendar-alt"></i> 19 يونيو 2025</span><span><i class="far fa-comment"></i> 25 تعليق</span></div>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> تحميل التطبيق</a>
+                </div>
+            </article>
+            
+            <!-- ===== المقال 2 ===== -->
+            <article class="post-card">
+                <div class="post-thumb"><img src="https://roeia.com/wp-content/uploads/2023/01/45.webp" alt="تطبيق"/><span class="post-badge">📱 تطبيق</span></div>
+                <div class="post-body">
+                    <h2 class="post-title"><a href="#">تحميل التطبيق 2</a></h2>
+                    <p class="post-excerpt">اكتب وصف التطبيق هنا</p>
+                    <div class="post-meta"><span><i class="far fa-calendar-alt"></i> 18 يونيو 2025</span><span><i class="far fa-comment"></i> 42 تعليق</span></div>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> تحميل التطبيق</a>
+                </div>
+            </article>
+            
+            <!-- ===== المقال 3 ===== -->
+            <article class="post-card">
+                <div class="post-thumb"><img src="https://www.webiotic.com/wp-content/uploads/image2-7.png" alt="تطبيق"/><span class="post-badge new">🔥 الأكثر تحميلاً</span></div>
+                <div class="post-body">
+                    <h2 class="post-title"><a href="#">تحميل التطبيق 3</a></h2>
+                    <p class="post-excerpt">اكتب وصف التطبيق هنا</p>
+                    <div class="post-meta"><span><i class="far fa-calendar-alt"></i> 17 يونيو 2025</span><span><i class="far fa-comment"></i> 58 تعليق</span></div>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> تحميل التطبيق</a>
+                </div>
+            </article>
+            
+            <!-- ===== المقال 4 ===== -->
+            <article class="post-card">
+                <div class="post-thumb"><img src="https://anbilarabi.com/wp-content/uploads/2020/11/%D8%A7%D8%B4%D9%87%D8%B1-%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA.jpg" alt="تطبيق"/><span class="post-badge">📱 تطبيق</span></div>
+                <div class="post-body">
+                    <h2 class="post-title"><a href="#">تحميل التطبيق 4</a></h2>
+                    <p class="post-excerpt">اكتب وصف التطبيق هنا</p>
+                    <div class="post-meta"><span><i class="far fa-calendar-alt"></i> 16 يونيو 2025</span><span><i class="far fa-comment"></i> 33 تعليق</span></div>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> تحميل التطبيق</a>
+                </div>
+            </article>
+            
+            <!-- ===== المقال 5 ===== -->
+            <article class="post-card">
+                <div class="post-thumb"><img src="https://iaic.us.es/ar/uploads/img-pubgmobileuc.jpg" alt="تطبيق"/><span class="post-badge">🎮 لعبة</span></div>
+                <div class="post-body">
+                    <h2 class="post-title"><a href="#">تحميل التطبيق 5</a></h2>
+                    <p class="post-excerpt">اكتب وصف التطبيق هنا</p>
+                    <div class="post-meta"><span><i class="far fa-calendar-alt"></i> 15 يونيو 2025</span><span><i class="far fa-comment"></i> 71 تعليق</span></div>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> تحميل التطبيق</a>
+                </div>
+            </article>
+            
+            <!-- ===== المقال 6 ===== -->
+            <article class="post-card">
+                <div class="post-thumb"><img src="https://www.arageek.com/_next/image?url=https%3A%2F%2Fcdn.arageek.com%2Fmagazine%2F%D9%85%D8%A7-%D9%87%D9%88-VPN-%D9%81%D9%8A-%D8%A8%D9%8A-%D8%A5%D9%86.jpg&w=3840&q=75" alt="تطبيق"/><span class="post-badge new">🆕 جديد</span></div>
+                <div class="post-body">
+                    <h2 class="post-title"><a href="#">تحميل التطبيق 6</a></h2>
+                    <p class="post-excerpt">اكتب وصف التطبيق هنا</p>
+                    <div class="post-meta"><span><i class="far fa-calendar-alt"></i> 14 يونيو 2025</span><span><i class="far fa-comment"></i> 19 تعليق</span></div>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> تحميل التطبيق</a>
+                </div>
+            </article>
+            
+        </div>
+    </main>
+
+    <!-- ===== زر الصعود ===== -->
+    <button class="scroll-top" id="scrollTopBtn"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- ===== شريط الحقوق ===== -->
+    <div class="floating-copyright">
+        <a href="https://t.me/mr_kiyan" target="_blank" title="قناة تليجرام">
+            <i class="fab fa-telegram-plane"></i>
+            <span>تصميم | <strong>أحمد حامد</strong></span>
+        </a>
+        <span class="heart">♥</span>
+    </div>
+
+    <!-- ===== التوست ===== -->
+    <div class="toast-container" id="toastContainer">
+        <div class="toast-box">
+            <div class="toast-icon">🔒</div>
+            <div class="toast-title">المحتوى محمي</div>
+            <div class="toast-divider"></div>
+            <div class="toast-message">عذراً، غير مسموح به في هذه الصفحة</div>
+            <div class="toast-hint">© جميع الحقوق محفوظة - مستر كيان</div>
+            <div class="toast-progress"><div class="toast-progress-bar"></div></div>
+        </div>
+    </div>
+
+    <!-- ===== السكربتات ===== -->
+    <script>
+        window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hidden')},2000)});
+        var tt=document.getElementById('themeToggle'),ti=document.getElementById('themeIcon'),bd=document.body;
+        ti.classList.replace('fa-moon','fa-sun');
+        tt.addEventListener('click',function(){bd.classList.toggle('dark-mode');if(bd.classList.contains('dark-mode')){ti.classList.replace('fa-moon','fa-sun');localStorage.setItem('theme','dark')}else{ti.classList.replace('fa-sun','fa-moon');localStorage.setItem('theme','light')}});
+        var sb=document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll',function(){if(window.pageYOffset>500)sb.classList.add('visible');else sb.classList.remove('visible')});
+        sb.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+        // ===== الحماية =====
+        document.addEventListener('contextmenu',function(e){e.preventDefault();showToast();return false});
+        document.addEventListener('keydown',function(e){if(e.keyCode===123||(e.ctrlKey&&e.shiftKey&&e.keyCode===73)||(e.ctrlKey&&e.shiftKey&&e.keyCode===74)||(e.ctrlKey&&e.keyCode===85)||(e.ctrlKey&&e.keyCode===83)||(e.ctrlKey&&e.keyCode===67)||(e.ctrlKey&&e.keyCode===80)){e.preventDefault();showToast();return false}});
+        document.addEventListener('dragstart',function(e){e.preventDefault();return false});
+        document.addEventListener('selectstart',function(e){e.preventDefault();return false});
+        document.addEventListener('copy',function(e){e.preventDefault();showToast();return false});
+        document.addEventListener('cut',function(e){e.preventDefault();showToast();return false});
+        var toastTimer;
+        function showToast(){var toast=document.getElementById('toastContainer');var bar=toast.querySelector('.toast-progress-bar');bar.style.animation='none';bar.offsetHeight;bar.style.animation='progressShrink 2.5s linear forwards';toast.classList.remove('hide');toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');toast.classList.add('hide')},2500)}
+        (function(){var devtoolsOpen=false;var threshold=160;function detectDevTools(){var wt=window.outerWidth-window.innerWidth>threshold;var ht=window.outerHeight-window.innerHeight>threshold;if(wt||ht){if(!devtoolsOpen){devtoolsOpen=true;showToast()}}else{devtoolsOpen=false}}setInterval(detectDevTools,1000);window.addEventListener('resize',detectDevTools)})();
+        (function(){var noop=function(){};var methods=['log','debug','warn','info','error','clear','table','assert','dir','dirxml','trace','group','groupCollapsed','groupEnd','time','timeEnd','profile','profileEnd'];for(var i=0;i<methods.length;i++)console[methods[i]]=noop})();
+    </script>
+</body>
+</html>
